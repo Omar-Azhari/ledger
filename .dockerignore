@@ -1,0 +1,9 @@
+.git
+.devdata
+.env
+.env.*
+!.env.example
+**/target
+web
+docs
+.github

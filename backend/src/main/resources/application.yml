@@ -1,0 +1,137 @@
+spring:
+  application:
+    name: ledger
+  datasource:
+    url: ${LEDGER_DB_URL:jdbc:postgresql://localhost:54817/ledger}
+    username: ${LEDGER_DB_USER:ledger}
+    password: ${LEDGER_DB_PASSWORD:ledger}
+    hikari:
+      maximum-pool-size: ${LEDGER_DB_POOL_SIZE:20}
+      connection-timeout: 5000
+      data-source-properties:
+        ApplicationName: ledger
+  flyway:
+    enabled: true
+    clean-disabled: true
+  kafka:
+    bootstrap-servers: ${LEDGER_KAFKA_BOOTSTRAP:localhost:29092}
+    producer:
+      acks: all
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      properties:
+        enable.idempotence: true
+        max.block.ms: 3000
+        request.timeout.ms: 4000
+        delivery.timeout.ms: 8000
+        linger.ms: 5
+    consumer:
+      group-id: ledger-receipts
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      max-poll-records: 50
+    listener:
+      ack-mode: record
+      missing-topics-fatal: false
+    admin:
+      fail-fast: false
+      properties:
+        request.timeout.ms: 3000
+        default.api.timeout.ms: 4000
+  servlet:
+    multipart:
+      max-file-size: 1MB
+      max-request-size: 2MB
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  mvc:
+    problemdetails:
+      enabled: false
+
+server:
+  port: ${LEDGER_PORT:8817}
+  shutdown: graceful
+  error:
+    include-stacktrace: never
+    include-message: never
+  tomcat:
+    max-swallow-size: 2MB
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        name: LEDGER_SESSION
+        http-only: true
+        same-site: lax
+        secure: ${LEDGER_COOKIE_SECURE:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: Ledger sandbox transaction engine
+    notice: Synthetic accounts and simulated funds only. No real money movement.
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+  paths-to-match: /api/**
+
+logging:
+  level:
+    org.apache.kafka: WARN
+    # Broker-down reconnect noise; outages are reported by the relay and the Events screen instead.
+    org.apache.kafka.clients.NetworkClient: ERROR
+    org.springframework.kafka: INFO
+
+ledger:
+  roles:
+    api: ${LEDGER_ROLE_API:true}
+    relay: ${LEDGER_ROLE_RELAY:true}
+    consumer: ${LEDGER_ROLE_CONSUMER:true}
+  command: ${LEDGER_COMMAND:}
+  demo:
+    enabled: ${LEDGER_DEMO_MODE:true}
+    seed-on-empty: ${LEDGER_SEED_ON_EMPTY:true}
+    password: ${LEDGER_DEMO_PASSWORD:sandbox-demo-2026}
+  security:
+    bcrypt-strength: ${LEDGER_BCRYPT_STRENGTH:12}
+    cookie-secure: ${LEDGER_COOKIE_SECURE:false}
+    login-attempts-per-minute: 10
+    mutations-per-minute: 240
+    max-json-body-bytes: 65536
+  posting:
+    lock-timeout-ms: 2000
+    statement-timeout-ms: 10000
+    max-retries: 3
+    reversal-window-days: 90
+  outbox:
+    topic: ledger.transfer-events.v1
+    poll-interval-ms: 500
+    batch-size: 50
+    max-attempts: 20
+    lease-seconds: 30
+    send-timeout-ms: 6000
+  consumer:
+    name: receipt-consumer
+    max-attempts: 3
+  reconciliation:
+    max-file-bytes: 1048576
+    max-rows: 5000
+    date-window-days: 2
