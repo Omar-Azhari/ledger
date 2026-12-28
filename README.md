@@ -1,5 +1,7 @@
 # Ledger
 
+[![ci](https://github.com/Omar-Azhari/ledger/actions/workflows/ci.yml/badge.svg)](https://github.com/Omar-Azhari/ledger/actions/workflows/ci.yml)
+
 A sandbox double-entry transaction engine with an operator workbench for risk review,
 event tracing and statement reconciliation.
 

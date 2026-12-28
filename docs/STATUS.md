@@ -37,8 +37,8 @@ What is built, how each part is checked, and what is deliberately left out. A ca
 | Item | Status |
 |---|---|
 | Local stack without Docker (`scripts/dev-up.ps1`) | used for all development and E2E runs |
-| Docker Compose (db, broker, api, worker, web) | written; exercised by the CI `images` job, not run on a local Docker install |
-| GitHub Actions CI (backend, web, E2E, images) | written |
+| Docker Compose (db, broker, api, worker, web) | built, started and smoke-tested by the CI `images` job, including a broker stop and start |
+| GitHub Actions CI (backend, web, E2E, images) | all four jobs pass |
 
 ## Limitations
 
