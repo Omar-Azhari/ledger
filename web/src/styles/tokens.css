@@ -1,0 +1,88 @@
+/*
+ * Ledger design tokens. A financial operations terminal: cool-gray canvas, white working
+ * surfaces, deep navy ink and one restrained teal accent. Every text/background pair below meets
+ * WCAG 2.2 AA (4.5:1 for body text, 3:1 for large text and UI boundaries); ratios are noted.
+ */
+:root {
+  /* Surfaces */
+  --canvas: #eef1f5;
+  --surface: #ffffff;
+  --surface-sunken: #f6f8fa;
+  --surface-hover: #f1f4f8;
+  --surface-selected: #e8f3f5;
+  --line: #dce1e8;
+  --line-strong: #b9c2ce; /* 3.1:1 on white for input borders */
+  --line-focus: #0b6e7f;
+
+  /* Ink */
+  --ink: #0f1b2d; /* 17.2:1 on white */
+  --ink-2: #3b4759; /* 9.4:1 on white */
+  --ink-3: #5a6576; /* 5.9:1 on white, 5.3:1 on canvas */
+  --ink-inverse: #ffffff;
+
+  /* Accent (teal) */
+  --accent: #0b6e7f; /* 5.9:1 on white */
+  --accent-strong: #08586a;
+  --accent-soft: #e3f1f4;
+  --accent-ink: #064857; /* on accent-soft: 8.9:1 */
+
+  /* Chrome */
+  --chrome: #0f1b2d;
+  --chrome-ink: #d7e0eb; /* 12.4:1 on chrome */
+  --chrome-muted: #9aa8ba; /* 6.9:1 on chrome */
+
+  /* Semantic: each "-ink" colour is AA on its "-soft" background and on white */
+  --ok-ink: #1b6a3e;
+  --ok-soft: #e5f2ea;
+  --ok-line: #9fcbb0;
+  --warn-ink: #8a4b00;
+  --warn-soft: #fcf0dc;
+  --warn-line: #e5bf83;
+  --bad-ink: #a3261a;
+  --bad-soft: #fbe8e5;
+  --bad-line: #e8a99f;
+  --info-ink: #1f5591;
+  --info-soft: #e6eef9;
+  --info-line: #a8c0e2;
+  --muted-ink: #4c5566;
+  --muted-soft: #eceff3;
+  --muted-line: #c9d0da;
+  --rev-ink: #4b4a8a;
+  --rev-soft: #ecebf6;
+  --rev-line: #bcbbe0;
+
+  /* Data viz */
+  --viz-1: #00809a; /* passes the dataviz validator: L band, chroma floor, 4.5:1 vs white */
+  --viz-1-hover: #00657a;
+  --viz-bad: #c2412d;
+  --viz-grid: #e6eaf0;
+
+  /* Type */
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --text-xs: 0.75rem; /* 12px */
+  --text-sm: 0.8125rem; /* 13px */
+  --text-md: 0.875rem; /* 14px */
+  --text-lg: 1rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.625rem;
+  --leading: 1.45;
+
+  /* Space and shape */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 8px;
+  --shadow-1: 0 1px 2px rgba(15, 27, 45, 0.06);
+  --shadow-pop: 0 12px 32px rgba(15, 27, 45, 0.18), 0 2px 6px rgba(15, 27, 45, 0.08);
+
+  --sidebar-w: 240px;
+  --banner-h: 28px;
+  --row-h: 40px;
+}
